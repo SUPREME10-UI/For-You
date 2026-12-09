@@ -1,0 +1,52 @@
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rose-600);
+  background: var(--rose-100);
+}
+
+.welcome-heading {
+  font-size: clamp(2.2rem, 7vw, 2.95rem);
+  margin-bottom: 14px;
+}
+
+.welcome-subtitle {
+  max-width: 30ch;
+  margin-bottom: 30px;
+}
+
+.welcome-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.welcome-cta {
+  width: 100%;
+  max-width: 280px;
+}
+
+.welcome-music-hint {
+  margin-top: 20px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.welcome-music-hint strong {
+  color: var(--rose-600);
+  font-weight: 600;
+}

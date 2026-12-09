@@ -1,0 +1,113 @@
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Romantic Palette: Cream, Blush Pink, Ivory & Subtle Red */
+  --bg-cream: #fffaf7;
+  --bg-blush: #fdecef;
+  --bg-petal: #fad6df;
+  --surface-card: rgba(255, 252, 250, 0.88);
+  --surface-card-strong: rgba(255, 253, 252, 0.96);
+  --surface-tint: #fff2f4;
+
+  --ink-primary: #3b1d26;
+  --ink-secondary: #68424d;
+  --ink-muted: #8b6670;
+
+  --rose-500: #d64561;
+  --rose-600: #bd314d;
+  --rose-700: #9f223b;
+  --rose-300: #f3a4b5;
+  --rose-200: #f9cbd6;
+  --rose-100: #fde8ed;
+  --gold-accent: #c99559;
+
+  --border-soft: rgba(189, 49, 77, 0.14);
+  --border-medium: rgba(189, 49, 77, 0.25);
+
+  --shadow-card:
+    0 24px 55px -16px rgba(159, 34, 59, 0.14),
+    0 8px 24px -8px rgba(59, 29, 38, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-primary-btn:
+    0 14px 28px -8px rgba(189, 49, 77, 0.42),
+    0 4px 10px -2px rgba(189, 49, 77, 0.22);
+  --shadow-pill: 0 8px 24px -6px rgba(59, 29, 38, 0.1);
+
+  --radius-card: 28px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--bg-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(250, 214, 223, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(255, 232, 224, 0.7) 0%, transparent 48%),
+    radial-gradient(circle at 50% 90%, rgba(253, 236, 239, 0.85) 0%, transparent 55%),
+    linear-gradient(165deg, #fffdfb 0%, #fff4f6 52%, #fdecef 100%);
+}
+
+#root {
+  min-height: 100dvh;
+  width: 100%;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(189, 49, 77, 0.55);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

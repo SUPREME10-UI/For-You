@@ -1,0 +1,252 @@
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(76px, calc(env(safe-area-inset-top) + 68px))
+    max(18px, env(safe-area-inset-right))
+    max(32px, calc(env(safe-area-inset-bottom) + 24px))
+    max(18px, env(safe-area-inset-left));
+  overflow-x: hidden;
+  transition: background 0.8s ease;
+}
+
+.app-shell--celebrating {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(249, 203, 214, 0.42) 0%, transparent 60%),
+    radial-gradient(circle at 18% 82%, rgba(255, 224, 214, 0.5) 0%, transparent 45%);
+}
+
+/* Soft ambient bokeh orbs */
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(55px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  animation: orbFloat 14s ease-in-out infinite alternate;
+}
+
+.ambient-orb--one {
+  width: 280px;
+  height: 280px;
+  top: -60px;
+  left: -70px;
+  background: rgba(244, 143, 177, 0.35);
+}
+
+.ambient-orb--two {
+  width: 320px;
+  height: 320px;
+  bottom: -90px;
+  right: -80px;
+  background: rgba(255, 204, 188, 0.42);
+  animation-delay: -5s;
+}
+
+@keyframes orbFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, 22px, 0) scale(1.08);
+  }
+}
+
+/* Main stage */
+.stage-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Screen transition wrapper */
+.screen-transition {
+  width: 100%;
+  animation: screenEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Shared romantic keepsake card */
+.love-card {
+  position: relative;
+  width: 100%;
+  padding: 36px 24px 32px;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  overflow: hidden;
+}
+
+.love-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: calc(var(--radius-card) - 8px);
+  border: 1px solid rgba(201, 149, 89, 0.14);
+  pointer-events: none;
+}
+
+/* Wax seal / heart medallion */
+.seal-badge {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #fff5f7 0%, #fde2e8 100%);
+  border: 1px solid rgba(214, 69, 97, 0.2);
+  color: var(--rose-600);
+  box-shadow:
+    0 10px 22px -8px rgba(189, 49, 77, 0.25),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+.seal-badge--pulse {
+  animation: gentleHeartbeat 2.8s ease-in-out infinite;
+}
+
+@keyframes gentleHeartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.06);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+/* Shared typography */
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.lead-copy {
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+/* Shared buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e0536f 0%, #bd314d 100%);
+  box-shadow: var(--shadow-primary-btn);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 18px 34px -10px rgba(189, 49, 77, 0.5),
+    0 6px 14px -3px rgba(189, 49, 77, 0.26);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--border-medium);
+  box-shadow: 0 6px 16px -6px rgba(59, 29, 38, 0.12);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #fff6f8;
+  border-color: rgba(189, 49, 77, 0.38);
+}
+
+/* Progress dots at the bottom */
+.step-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(189, 49, 77, 0.2);
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.step-dot--active {
+  width: 24px;
+  background: var(--rose-500);
+}
+
+@media (min-width: 540px) {
+  .love-card {
+    padding: 46px 40px 40px;
+  }
+}

@@ -1,0 +1,52 @@
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: rgba(214, 69, 97, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatUp linear infinite;
+}
+
+.floating-hearts--celebrate .floating-heart {
+  color: rgba(214, 69, 97, 0.72);
+}
+
+.floating-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--heart-opacity, 0.24);
+  }
+  50% {
+    transform: translate3d(18px, -52vh, 0) scale(1) rotate(8deg);
+  }
+  85% {
+    opacity: var(--heart-opacity, 0.24);
+  }
+  100% {
+    transform: translate3d(-14px, -110vh, 0) scale(0.95) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-hearts {
+    display: none;
+  }
+}
